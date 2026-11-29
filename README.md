@@ -1,5 +1,8 @@
-# Raja Rajeswari Javvadi — Portfolio
+# Raja Rajeswari Javvadi — Freelance Developer Website
 
-Static portfolio site (plain HTML/CSS, no build step).
+Static site (HTML/CSS/JS, no build step). Hosted on GitHub Pages.
 
-Deploy: push these files to a GitHub repo, then Settings → Pages → Deploy from branch → main / root.
+- index.html: page content
+- css/style.css: all styles
+- js/main.js: interactions and enquiry form (FormSubmit)
+- assets/: images, resume, certificates
