@@ -138,7 +138,7 @@
     resize();
   }
 
-  /* ---------- Enquiry form (FormSubmit, delivered to Raja's inbox) ---------- */
+  /* ---------- Enquiry form (FormSubmit, delivered to Raja Rajeswari's inbox) ---------- */
   function initForm() {
     var form = document.getElementById('enquiryForm');
     if (!form) return;
@@ -270,7 +270,7 @@
     function build() {
       var feats = Array.prototype.map.call(form.querySelectorAll('input[name="feat"]:checked'), function (e) { return e.value; });
       var idea = form.idea.value.trim();
-      text = 'Hi Raja, I\'d like to discuss a project.\n\n' +
+      text = 'Hi Raja Rajeswari, I\'d like to discuss a project.\n\n' +
         'Project: ' + val('type') + '\n' +
         'Includes: ' + (feats.length ? feats.join(', ') : 'Not sure yet') + '\n' +
         'Stage: ' + val('stage') + '\n' +
@@ -283,7 +283,7 @@
     document.getElementById('briefUse').addEventListener('click', function () {
       var f = document.getElementById('enquiryForm'), sel = f.project_type, t = val('type');
       Array.prototype.forEach.call(sel.options, function (o) { if (o.text === t) sel.value = o.value || o.text; });
-      f.message.value = text.replace('Hi Raja, I\'d like to discuss a project.\n\n', '');
+      f.message.value = text.replace('Hi Raja Rajeswari, I\'d like to discuss a project.\n\n', '');
       fieldOf(sel).classList.remove('invalid'); fieldOf(f.message).classList.remove('invalid');
       document.getElementById('contact').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       toast('Brief added to the form. Add your name and email.');
@@ -320,7 +320,64 @@
     });
   }
 
+
+  /* ---------- Motion: hero word reveal, stagger, parallax, tilt ---------- */
+  function initMotion() {
+    if (reduceMotion) return;
+    // Headline: words rise one by one
+    var h1 = document.querySelector('.hero h1');
+    if (h1) {
+      var i = 0;
+      (function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (t) {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+              var w = document.createElement('span'); w.className = 'w';
+              var s = document.createElement('span'); s.textContent = t;
+              s.style.transitionDelay = (0.15 + i++ * 0.07) + 's';
+              w.appendChild(s); frag.appendChild(w);
+            });
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1) { split(n); }
+        });
+      })(h1);
+      h1.classList.add('split');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { h1.classList.add('go'); }); });
+    }
+    // Stagger siblings in grids
+    ['.services', '.cases', '.steps', '.expertise-grid', '.about-grid'].forEach(function (sel) {
+      var p = document.querySelector(sel);
+      if (!p) return;
+      Array.prototype.slice.call(p.children).forEach(function (c, k) { c.style.transitionDelay = (k * 0.09) + 's'; });
+    });
+    // Hero portrait parallax + card tilt (fine pointers only)
+    var fig = document.querySelector('.portrait figure');
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (fig && canHover) {
+      var hero = document.querySelector('.hero');
+      hero.addEventListener('mousemove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        fig.style.transform = 'perspective(900px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(' + (-y * 6) + 'px)';
+      });
+      hero.addEventListener('mouseleave', function () { fig.style.transform = ''; });
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        if (fig && y < 900) fig.parentNode.style.transform = 'translateY(' + (y * 0.06) + 'px)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   initReveal();
+  initMotion();
   initFilter();
   initBrief();
   initContactExtras();
