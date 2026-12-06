@@ -522,3 +522,51 @@ form .btn[disabled] { opacity: .7; cursor: progress; }
   .step .bar::after { transform: scaleX(1); transition: none; }
   .visual .frame { transform: none; }
 }
+
+/* ---------------- Work filters ---------------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(40px, 5vw, 64px); }
+.chip-btn { font: 500 14px/1 var(--f-sans); height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.chip-btn:hover { color: var(--ink); border-color: var(--ink); }
+.chip-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.case[hidden] { display: none; }
+.case.pop { animation: pop .6s var(--ease) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------------- Brief builder ---------------- */
+.brief-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.brief-form { display: grid; gap: 34px; }
+.brief-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.brief-form legend { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 500; letter-spacing: -.01em; margin-bottom: 16px; padding: 0; }
+.brief-form legend span { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font: 400 12px var(--f-mono); }
+.brief-form legend em { font: 400 12px var(--f-mono); color: var(--faint); font-style: normal; letter-spacing: .06em; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14.5px; color: var(--ink-2); transition: all .2s var(--ease); }
+.opt:hover span { border-color: var(--ink); }
+.opt input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brief-out { position: sticky; top: 100px; border: 1px solid var(--line-2); border-radius: 14px; padding: clamp(22px, 3vw, 32px); background: linear-gradient(180deg, var(--surface), var(--bg-2)); min-width: 0; }
+.brief-out pre { margin: 18px 0 24px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 13.5px/1.75 var(--f-mono); color: var(--ink-2); }
+.brief-actions { display: grid; gap: 10px; }
+.brief-actions .btn { width: 100%; }
+@media (max-width: 960px) { .brief-grid { grid-template-columns: minmax(0, 1fr); } .brief-out { position: static; } }
+
+/* ---------------- FAQ ---------------- */
+.faq { border-top: 1px solid var(--line); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; font-size: clamp(18px, 2vw, 22px); letter-spacing: -.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 20px; height: 20px; flex: none; color: var(--muted); transition: transform .3s var(--ease), color .2s; }
+.faq summary:hover svg { color: var(--accent); }
+.faq details[open] summary svg { transform: rotate(45deg); color: var(--accent); }
+.faq details p { padding: 0 48px 26px 0; color: var(--muted); max-width: 62ch; }
+
+/* ---------------- Misc features ---------------- */
+.clock { margin-top: 14px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.clock b { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: 120; background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 2px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0); background: var(--accent); }
+.btn-primary { will-change: transform; }

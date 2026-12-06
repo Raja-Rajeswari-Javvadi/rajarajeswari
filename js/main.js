@@ -222,7 +222,109 @@
     if (y) y.textContent = new Date().getFullYear();
   }
 
+
+  /* ---------- Toast ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function copyText(text, msg) {
+    function ok() { toast(msg || 'Copied'); }
+    function fb() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { toast('Press Ctrl+C to copy'); }
+      document.body.removeChild(ta);
+    }
+    try { navigator.clipboard.writeText(text).then(ok, fb); } catch (e) { fb(); }
+  }
+
+  /* ---------- Work filter ---------- */
+  function initFilter() {
+    var btns = document.querySelectorAll('.chip-btn');
+    var cases = document.querySelectorAll('.case');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-filter');
+        btns.forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
+        cases.forEach(function (c) {
+          var show = f === 'all' || c.getAttribute('data-cat').split(' ').indexOf(f) > -1;
+          c.hidden = !show;
+          if (show) {
+            c.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); });
+            c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- Brief builder ---------- */
+  function initBrief() {
+    var form = document.getElementById('briefForm'); if (!form) return;
+    var out = document.getElementById('briefText'), wa = document.getElementById('briefWa');
+    var text = '';
+    function val(name) { var e = form.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ''; }
+    function build() {
+      var feats = Array.prototype.map.call(form.querySelectorAll('input[name="feat"]:checked'), function (e) { return e.value; });
+      var idea = form.idea.value.trim();
+      text = 'Hi Raja, I\'d like to discuss a project.\n\n' +
+        'Project: ' + val('type') + '\n' +
+        'Includes: ' + (feats.length ? feats.join(', ') : 'Not sure yet') + '\n' +
+        'Stage: ' + val('stage') + '\n' +
+        'Timeline: ' + val('time') + (idea ? '\n\nIdea: ' + idea : '');
+      out.textContent = text;
+      wa.href = 'https://wa.me/919912577123?text=' + encodeURIComponent(text);
+    }
+    form.addEventListener('input', build); form.addEventListener('change', build); build();
+    document.getElementById('briefCopy').addEventListener('click', function () { copyText(text, 'Brief copied'); });
+    document.getElementById('briefUse').addEventListener('click', function () {
+      var f = document.getElementById('enquiryForm'), sel = f.project_type, t = val('type');
+      Array.prototype.forEach.call(sel.options, function (o) { if (o.text === t) sel.value = o.value || o.text; });
+      f.message.value = text.replace('Hi Raja, I\'d like to discuss a project.\n\n', '');
+      fieldOf(sel).classList.remove('invalid'); fieldOf(f.message).classList.remove('invalid');
+      document.getElementById('contact').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      toast('Brief added to the form. Add your name and email.');
+      setTimeout(function () { f.name.focus({ preventScroll: true }); }, 700);
+    });
+  }
+  function fieldOf(el) { return el.closest('.field'); }
+
+  /* ---------- Contact extras: IST clock, copy email ---------- */
+  function initContactExtras() {
+    var c = document.getElementById('istClock');
+    function tick() {
+      try { c.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST'; } catch (e) { c.textContent = 'IST'; }
+    }
+    if (c) { tick(); setInterval(tick, 20000); }
+    var b = document.getElementById('copyEmail');
+    if (b) b.addEventListener('click', function () { copyText('rajarajeswarijavvadi@gmail.com', 'Email copied'); });
+  }
+
+  /* ---------- Scroll progress + magnetic buttons ---------- */
+  function initPolish() {
+    var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    window.addEventListener('scroll', function () {
+      var max = doc.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    }, { passive: true });
+    if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
+    document.querySelectorAll('.btn-primary').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.12) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.2) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
   initReveal();
+  initFilter();
+  initBrief();
+  initContactExtras();
+  initPolish();
   initNav();
   initMenu();
   initCanvas();

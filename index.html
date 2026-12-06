@@ -14,12 +14,14 @@
 <meta property="og:url" content="https://raja-rajeswari-javvadi.github.io/rajarajeswari/">
 <meta property="og:title" content="Raja Rajeswari Javvadi | Freelance Software Developer">
 <meta property="og:description" content="Modern web applications, AI-powered solutions and custom software that help businesses solve real problems.">
-<meta property="og:image" content="https://raja-rajeswari-javvadi.github.io/rajarajeswari/assets/raja.jpg">
+<meta property="og:image" content="https://raja-rajeswari-javvadi.github.io/rajarajeswari/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Raja Rajeswari Javvadi, Freelance Software Developer","url":"https://raja-rajeswari-javvadi.github.io/rajarajeswari/","image":"https://raja-rajeswari-javvadi.github.io/rajarajeswari/assets/raja.jpg","email":"rajarajeswarijavvadi@gmail.com","areaServed":"Worldwide","founder":{"@type":"Person","name":"Raja Rajeswari Javvadi","jobTitle":"Software Developer","knowsAbout":["Full-stack web development","Generative AI","RAG","Python automation"],"sameAs":["https://www.linkedin.com/in/raja-rajeswari-javvadi3/","https://github.com/Raja-Rajeswari-Javvadi/"]},"serviceType":["Full-stack web development","AI and Generative AI development","Python development and automation","Custom software"]}</script>
 </head>
 <body>
 
@@ -34,6 +36,7 @@
   </defs>
 </svg>
 <div class="grain" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ============ NAVIGATION ============ -->
 <header class="nav" id="nav">
@@ -214,9 +217,15 @@
       <p class="reveal d1">Professional industry work and independent projects. Every independent project is live, with its source code public.</p>
     </div>
 
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="chip-btn active" type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button class="chip-btn" type="button" data-filter="industry" aria-pressed="false">Industry</button>
+      <button class="chip-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; GenAI</button>
+      <button class="chip-btn" type="button" data-filter="web" aria-pressed="false">Web apps</button>
+    </div>
     <div class="cases">
       <!-- AquaPULSE -->
-      <article class="case">
+      <article class="case" data-cat="industry ai">
         <div class="case-top reveal">
           <div>
             <div class="case-kicker"><span class="label">Industry experience</span><span class="label plain">STRATOM Solutions · Aug 2026 – Present</span></div>
@@ -293,7 +302,7 @@
       </article>
 
       <!-- Career recommender -->
-      <article class="case">
+      <article class="case" data-cat="ai">
         <div class="case-top reveal">
           <div>
             <div class="case-kicker"><span class="label">Generative AI</span><span class="label plain">Independent project · Research published in IJNRD</span></div>
@@ -335,7 +344,7 @@
       </article>
 
       <!-- RAG -->
-      <article class="case">
+      <article class="case" data-cat="ai">
         <div class="case-top reveal">
           <div>
             <div class="case-kicker"><span class="label">AI · RAG</span><span class="label plain">Independent project</span></div>
@@ -377,7 +386,7 @@
       </article>
 
       <!-- RentalFinder -->
-      <article class="case">
+      <article class="case" data-cat="web">
         <div class="case-top reveal">
           <div>
             <div class="case-kicker"><span class="label">Full-stack web</span><span class="label plain">Independent project</span></div>
@@ -507,11 +516,54 @@
       </div>
       <p class="reveal d1">A simple, transparent process, so you always know what's happening and what comes next.</p>
     </div>
+    <p class="reveal" style="margin:-24px 0 40px"><a class="link-arrow" href="#brief">Scope your project with the brief builder<svg><use href="#i-out"/></svg></a></p>
     <div class="process reveal" id="processSteps">
       <div class="step"><p class="num">01</p><div class="bar"></div><h3>Understand</h3><p>We talk through your idea, requirements and business goals, so I know exactly what success looks like for you.</p></div>
       <div class="step"><p class="num">02</p><div class="bar"></div><h3>Plan</h3><p>I define the solution, features and technical approach, with a clear scope and timeline you agree to before I start.</p></div>
       <div class="step"><p class="num">03</p><div class="bar"></div><h3>Build</h3><p>I develop the product with attention to quality, performance and usability, sharing progress along the way.</p></div>
       <div class="step"><p class="num">04</p><div class="bar"></div><h3>Deliver</h3><p>I test, refine and hand over the finished solution, deployed and ready to use, with support for the handover.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIEF BUILDER ============ -->
+<section class="section" id="brief" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><p class="label">Project brief builder</p><h2>Scope your idea in <span class="serif">a minute</span></h2></div>
+      <p class="reveal d1">Answer a few quick questions and get a ready-to-send brief. I can then reply with useful questions instead of starting from zero.</p>
+    </div>
+    <div class="brief-grid">
+      <form class="brief-form reveal" id="briefForm" onsubmit="return false">
+        <fieldset><legend><span>1</span>What are you building?</legend><div class="opts"><label class="opt"><input type="radio" name="type" value="Website or web application" checked><span>Website or web application</span></label><label class="opt"><input type="radio" name="type" value="AI / Generative AI application"><span>AI / Generative AI application</span></label><label class="opt"><input type="radio" name="type" value="Python development or automation"><span>Python development or automation</span></label><label class="opt"><input type="radio" name="type" value="Dashboard or custom software"><span>Dashboard or custom software</span></label><label class="opt"><input type="radio" name="type" value="Something else"><span>Something else</span></label></div></fieldset>
+        <fieldset><legend><span>2</span>What should it include? <em>Pick any</em></legend><div class="opts"><label class="opt"><input type="checkbox" name="feat" value="User accounts &amp; login"><span>User accounts &amp; login</span></label><label class="opt"><input type="checkbox" name="feat" value="Admin dashboard"><span>Admin dashboard</span></label><label class="opt"><input type="checkbox" name="feat" value="Database &amp; API"><span>Database &amp; API</span></label><label class="opt"><input type="checkbox" name="feat" value="AI chat or document Q&amp;A"><span>AI chat or document Q&amp;A</span></label><label class="opt"><input type="checkbox" name="feat" value="Data automation &amp; reports"><span>Data automation &amp; reports</span></label><label class="opt"><input type="checkbox" name="feat" value="Mobile-friendly design"><span>Mobile-friendly design</span></label><label class="opt"><input type="checkbox" name="feat" value="Deployment &amp; launch"><span>Deployment &amp; launch</span></label></div></fieldset>
+        <fieldset><legend><span>3</span>Where are you at?</legend><div class="opts"><label class="opt"><input type="radio" name="stage" value="Just an idea" checked><span>Just an idea</span></label><label class="opt"><input type="radio" name="stage" value="I have written requirements"><span>I have written requirements</span></label><label class="opt"><input type="radio" name="stage" value="Improving an existing product"><span>Improving an existing product</span></label></div></fieldset>
+        <fieldset><legend><span>4</span>When do you need it?</legend><div class="opts"><label class="opt"><input type="radio" name="time" value="As soon as possible"><span>As soon as possible</span></label><label class="opt"><input type="radio" name="time" value="Within 1 month"><span>Within 1 month</span></label><label class="opt"><input type="radio" name="time" value="1 to 3 months"><span>1 to 3 months</span></label><label class="opt"><input type="radio" name="time" value="Flexible" checked><span>Flexible</span></label></div></fieldset>
+        <div class="field"><label for="b-idea">Your idea in one or two lines <small>Optional</small></label><textarea id="b-idea" name="idea" placeholder="e.g. A booking website for my salon with online appointments"></textarea></div>
+      </form>
+      <aside class="brief-out reveal d1" aria-live="polite">
+        <p class="label">Your brief</p>
+        <pre id="briefText"></pre>
+        <div class="brief-actions">
+          <button class="btn btn-primary" type="button" id="briefUse">Use this in the enquiry form<svg><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-outline" id="briefWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn btn-outline" type="button" id="briefCopy">Copy brief</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div class="reveal"><p class="label">FAQ</p><h2>Good to <span class="serif">know</span></h2></div></div>
+    <div class="faq reveal">
+      <details open><summary>What do I need to get started?<svg><use href="#i-plus"/></svg></summary><p>A short description of what you want to build, who it's for and any deadline. The brief builder above makes this easy. Designs or examples you like are helpful but not required.</p></details>
+      <details><summary>What kinds of projects do you take on?<svg><use href="#i-plus"/></svg></summary><p>Websites and web apps, AI and RAG applications, Python automation and data pipelines, and dashboards. If something is outside what I've built, I'll tell you honestly before we start.</p></details>
+      <details><summary>How will we communicate?<svg><use href="#i-plus"/></svg></summary><p>By email or WhatsApp, whichever you prefer. I'm based in India (IST) and happy to work with clients in other time zones.</p></details>
+      <details><summary>How long will my project take?<svg><use href="#i-plus"/></svg></summary><p>It depends on the scope. After we talk, I'll share a clear timeline for you to agree to before I start building.</p></details>
+      <details><summary>How do pricing and payment work?<svg><use href="#i-plus"/></svg></summary><p>Every project is different, so I don't publish fixed prices. After understanding your needs, I'll send a scope, price and schedule that we agree on before work begins.</p></details>
     </div>
   </div>
 </section>
@@ -533,7 +585,9 @@
           <a class="channel" href="https://www.linkedin.com/in/raja-rajeswari-javvadi3/" target="_blank" rel="noopener"><div><p class="label">LinkedIn</p><b>in/raja-rajeswari-javvadi3</b></div><span class="go"><svg><use href="#i-out"/></svg></span></a>
           <a class="channel" href="https://github.com/Raja-Rajeswari-Javvadi/" target="_blank" rel="noopener"><div><p class="label">GitHub</p><b>Raja-Rajeswari-Javvadi</b></div><span class="go"><svg><use href="#i-out"/></svg></span></a>
         </div>
-        <p class="contact-note">I usually reply within 24 hours. Based in India (IST) and happy to work with clients anywhere.</p>
+        <p class="contact-note">I usually reply within 24 hours. Based in India and happy to work with clients anywhere.</p>
+        <p class="clock"><span class="dot-live" aria-hidden="true"></span>Local time in India: <b id="istClock">--</b></p>
+        <button class="copy-btn" type="button" id="copyEmail" style="margin-top:18px">Copy email address</button>
       </div>
 
       <div class="form-card reveal d1">

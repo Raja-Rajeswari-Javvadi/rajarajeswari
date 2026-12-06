@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raja-rajeswari-javvadi.github.io/rajarajeswari/sitemap.xml
