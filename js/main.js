@@ -153,6 +153,7 @@
       var nameField = form.elements.namedItem('name');
       var emailField = form.elements.namedItem('email');
       var messageField = form.elements.namedItem('message');
+      var projectField = form.elements.namedItem('project_type');
       [nameField, emailField, projectField, messageField].forEach(function (el) {
         if (!el) { ok = false; return; }
         var v = (el.value || '').trim();
@@ -380,6 +381,24 @@
         ticking = false;
       });
     }, { passive: true });
+
+    // Subtle pointer spotlight and 3D lift for desktop cards only.
+    if (canHover) {
+      var cards = document.querySelectorAll('.service, .case, .form-card, .brief-out, .step');
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--mx', (x * 100) + '%');
+          card.style.setProperty('--my', (y * 100) + '%');
+          if (card.classList.contains('case') || card.classList.contains('form-card') || card.classList.contains('brief-out')) {
+            card.style.transform = 'perspective(1100px) rotateX(' + ((.5 - y) * 2.2) + 'deg) rotateY(' + ((x - .5) * 2.2) + 'deg) translateY(-3px)';
+          }
+        });
+        card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+      });
+    }
   }
 
   initReveal();
