@@ -150,10 +150,15 @@
     function fieldOf(el) { return el.closest('.field'); }
     function validate() {
       var ok = true;
-      [form.name, form.email, form.project_type, form.message].forEach(function (el) {
+      var nameField = form.elements.namedItem('name');
+      var emailField = form.elements.namedItem('email');
+      var messageField = form.elements.namedItem('message');
+      [nameField, emailField, projectField, messageField].forEach(function (el) {
+        if (!el) { ok = false; return; }
         var v = (el.value || '').trim();
-        var bad = !v || (el === form.email && !emailRe.test(v));
-        fieldOf(el).classList.toggle('invalid', bad);
+        var bad = !v || (el === emailField && !emailRe.test(v));
+        var field = fieldOf(el);
+        if (field) field.classList.toggle('invalid', bad);
         if (bad && ok) { el.focus(); ok = false; }
       });
       return ok;
@@ -173,17 +178,18 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       status.className = 'form-status';
-      if (form._honey && form._honey.value) return; // bot
+      var honeyField = form.elements.namedItem('_honey');
+      if (honeyField && honeyField.value) return; // bot
       if (!validate()) return;
 
       var data = {
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        project_type: form.project_type.value,
-        budget: form.budget.value,
-        message: form.message.value.trim(),
-        _subject: 'New project enquiry: ' + form.project_type.value + ' (' + form.name.value.trim() + ')',
-        _replyto: form.email.value.trim(),
+        name: form.elements.namedItem('name').value.trim(),
+        email: form.elements.namedItem('email').value.trim(),
+        project_type: form.elements.namedItem('project_type').value,
+        budget: form.elements.namedItem('budget').value,
+        message: form.elements.namedItem('message').value.trim(),
+        _subject: 'New project enquiry: ' + form.elements.namedItem('project_type').value + ' (' + form.elements.namedItem('name').value.trim() + ')',
+        _replyto: form.elements.namedItem('email').value.trim(),
         _template: 'table',
         _captcha: 'false'
       };
@@ -281,13 +287,13 @@
     form.addEventListener('input', build); form.addEventListener('change', build); build();
     document.getElementById('briefCopy').addEventListener('click', function () { copyText(text, 'Brief copied'); });
     document.getElementById('briefUse').addEventListener('click', function () {
-      var f = document.getElementById('enquiryForm'), sel = f.project_type, t = val('type');
+      var f = document.getElementById('enquiryForm'), sel = f.elements.namedItem('project_type'), t = val('type');
       Array.prototype.forEach.call(sel.options, function (o) { if (o.text === t) sel.value = o.value || o.text; });
-      f.message.value = text.replace('Hi Raja Rajeswari, I\'d like to discuss a project.\n\n', '');
-      fieldOf(sel).classList.remove('invalid'); fieldOf(f.message).classList.remove('invalid');
+      f.elements.namedItem('message').value = text.replace('Hi Raja Rajeswari, I\'d like to discuss a project.\n\n', '');
+      fieldOf(sel).classList.remove('invalid'); fieldOf(f.elements.namedItem('message')).classList.remove('invalid');
       document.getElementById('contact').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       toast('Brief added to the form. Add your name and email.');
-      setTimeout(function () { f.name.focus({ preventScroll: true }); }, 700);
+      setTimeout(function () { f.elements.namedItem('name').focus({ preventScroll: true }); }, 700);
     });
   }
   function fieldOf(el) { return el.closest('.field'); }
