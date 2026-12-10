@@ -772,3 +772,123 @@ html { scrollbar-color: #6657A8 #090B14; }
   .service, .case, .form-card, .brief-out, .step { transition: none !important; transform: none !important; }
   .service::before, .case::before, .form-card::before, .brief-out::before, .step::before { display: none; }
 }
+
+
+/* ---------------- Robotics project covers ----------------
+   Original CSS/SVG artwork: lightweight, responsive and reduced-motion aware. */
+.project-visual .frame { overflow: hidden; }
+.project-visual .frame-bar { position: relative; z-index: 2; }
+.live-pill {
+  margin-left: auto; color: #9fe2c2; font: 10px var(--f-mono);
+  letter-spacing: .08em; border: 1px solid rgba(143,216,180,.28);
+  border-radius: 999px; padding: 5px 9px; font-weight: 400;
+}
+.mission-scene,.nav-scene {
+  min-height: 300px; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 76% 35%,rgba(67,113,140,.22),transparent 42%),
+              linear-gradient(145deg,#101d29,#0b111a 65%,#111622);
+}
+.depth-grid,.pond-grid {
+  position:absolute; inset:0; opacity:.35;
+  background-image:linear-gradient(rgba(157,194,210,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(157,194,210,.11) 1px,transparent 1px);
+  background-size:34px 34px; mask-image:linear-gradient(90deg,transparent,#000 35%,#000);
+}
+.mission-scene:after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(5,10,17,.9));
+}
+.sonar-rings {
+  position:absolute; width:min(44vw,300px); aspect-ratio:1; right:13%; top:4%;
+  border:1px solid rgba(143,216,180,.18); border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 29px,rgba(143,216,180,.15) 30px 31px);
+}
+.sonar-rings:before,.sonar-rings:after {
+  content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:rgba(143,216,180,.16);
+}
+.sonar-rings:after { transform:rotate(60deg); }
+.sonar-rings i {
+  position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 78%,rgba(143,216,180,.2) 94%,transparent);
+  animation:sonarRotate 7s linear infinite;
+}
+.sonar-rings b { position:absolute; width:6px;height:6px;border-radius:50%;background:#9fe2c2;box-shadow:0 0 14px #9fe2c2; }
+.sonar-rings b:nth-of-type(1){left:28%;top:36%}.sonar-rings b:nth-of-type(2){left:68%;top:54%;width:4px;height:4px}.sonar-rings b:nth-of-type(3){left:48%;top:19%;width:5px;height:5px}
+.sonar-sweep { position:absolute; left:50%;top:50%;height:50%;width:1px;transform-origin:top; background:#9fe2c2; opacity:.8; animation:sonarRotate 7s linear infinite; }
+.rov-silhouette {
+  position:absolute; z-index:1; left:24%; top:39%; width:110px;height:48px;
+  border:1px solid rgba(224,238,240,.7); border-radius:13px 13px 8px 8px;
+  background:linear-gradient(145deg,#526b78,#1a2b37); transform:rotate(-7deg);
+  box-shadow:0 14px 35px rgba(0,0,0,.45),0 0 30px rgba(143,216,180,.12);
+  animation:rovFloat 4s ease-in-out infinite;
+}
+.rov-silhouette:before,.rov-silhouette:after { content:"";position:absolute;top:17px;width:23px;height:13px;border:2px solid #9fe2c2;border-radius:4px; }
+.rov-silhouette:before{left:-15px}.rov-silhouette:after{right:-15px}
+.rov-silhouette span {position:absolute;left:45px;top:-12px;width:20px;height:13px;border:1px solid #9fe2c2;border-radius:50% 50% 2px 2px}
+.rov-silhouette i {position:absolute;bottom:-8px;width:8px;height:8px;border-radius:50%;background:#9fe2c2;box-shadow:0 0 12px #9fe2c2}
+.rov-silhouette i:first-of-type{left:20px}.rov-silhouette i:nth-of-type(2){right:20px}
+.rov-silhouette b {position:absolute;left:49px;top:15px;width:12px;height:12px;border:2px solid #d9e9ec;border-radius:50%}
+.mission-readout,.nav-stats {
+  position:absolute;z-index:2;left:22px;right:22px;bottom:40px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.mission-readout span,.nav-stats span {
+  display:flex;flex-direction:column;gap:7px;padding:11px 13px;
+  color:#a9bac3;background:rgba(8,16,24,.72);border:1px solid rgba(170,205,213,.16);
+  border-radius:7px;font:9px var(--f-mono);letter-spacing:.08em;
+}
+.mission-readout b,.nav-stats b {color:#e1ecec;font-size:10px;font-weight:400;letter-spacing:.03em}
+.scene-coords {position:absolute;z-index:2;left:22px;bottom:13px;color:#78909a;font:9px var(--f-mono);letter-spacing:.15em}
+@keyframes sonarRotate {to{transform:rotate(360deg)}}
+@keyframes rovFloat {0%,100%{translate:0 0}50%{translate:0 -9px}}
+.nav-scene {background:radial-gradient(ellipse at center,rgba(49,104,99,.18),transparent 60%),#0c171b}
+.route-map {position:absolute;inset:0;width:100%;height:100%}
+.pond-boundary {fill:rgba(143,216,180,.025);stroke:rgba(143,216,180,.6);stroke-width:2;stroke-dasharray:7 7}
+.route-track {fill:none;stroke:rgba(179,163,247,.25);stroke-width:3;stroke-dasharray:7 9}
+.route-progress {fill:none;stroke:#b3a3f7;stroke-width:3;stroke-linecap:round;stroke-dasharray:1500;stroke-dashoffset:1500;animation:routeDraw 7s ease-in-out infinite}
+.route-node {fill:#9fe2c2;stroke:#10201d;stroke-width:5}
+.nav-rov {animation:navTravel 7s ease-in-out infinite}
+.nav-rov circle {fill:#b3a3f7;stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 0 7px #b3a3f7)}
+.nav-rov path {stroke:#10121a;stroke-width:2}
+@keyframes routeDraw {0%,10%{stroke-dashoffset:1500}75%,100%{stroke-dashoffset:0}}
+@keyframes navTravel {0%,10%{transform:translate(145px,130px)}50%{transform:translate(590px,90px)}100%{transform:translate(590px,220px)}}
+.nav-stats {bottom:40px}
+.mobile-stage {
+  min-height:330px;display:flex;align-items:center;justify-content:center;gap:30px;
+  position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,rgba(179,163,247,.18),transparent 55%),#10121a;
+}
+.mobile-stage:before {content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:30px 30px}
+.phone-mock {
+  position:relative;z-index:1;width:150px;height:270px;border:2px solid #64717b;border-radius:24px;
+  padding:30px 12px 12px;background:linear-gradient(160deg,#202b36,#0c121a 80%);
+  box-shadow:0 20px 45px #0008;display:flex;flex-direction:column;gap:9px;
+}
+.phone-back {transform:translateY(15px) rotate(-8deg);opacity:.8}
+.phone-front {transform:translateY(-4px) rotate(5deg);animation:phoneHover 5s ease-in-out infinite}
+.phone-notch {position:absolute;top:7px;left:50%;transform:translateX(-50%);width:48px;height:9px;border-radius:8px;background:#05080c}
+.phone-label {font:8px var(--f-mono);letter-spacing:.1em;color:#9fe2c2}
+.phone-mock>b {font-size:12px;color:#edf2f2}.phone-mock small{font-size:8px;color:#8d9ca5;line-height:1.4}
+.phone-video {height:80px;border-radius:8px;background:linear-gradient(150deg,#183342,#45636a 50%,#101923);display:grid;place-items:center;position:relative;overflow:hidden}
+.phone-video:after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#ffffff0a 8px)}
+.phone-video span {font:8px var(--f-mono);color:#d8e9e8;z-index:1}
+.phone-video i {position:absolute;width:9px;height:9px;border:1px solid #9fe2c2;border-radius:50%;left:55%;top:45%;box-shadow:0 0 12px #9fe2c2}
+.phone-orbit {height:78px;display:grid;place-items:center;background:radial-gradient(circle,transparent 20%,#9fe2c222 21% 22%,transparent 23% 43%,#9fe2c222 44% 45%,transparent 46%)}
+.phone-orbit i {width:9px;height:9px;border-radius:50%;background:#9fe2c2;box-shadow:0 0 12px #9fe2c2}
+.phone-bars {display:grid;gap:6px;margin-top:4px}.phone-bars i{height:5px;border-radius:4px;background:#344650}.phone-bars i:nth-child(2){width:70%}.phone-bars i:nth-child(3){width:48%}
+.phone-metrics {display:grid;gap:6px;margin-top:auto}.phone-metrics span{font:7px var(--f-mono);color:#81939c;display:flex;justify-content:space-between}.phone-metrics b{color:#9fe2c2;font-weight:400}
+.mobile-caption {position:absolute;z-index:2;bottom:12px;left:12px;right:12px;text-align:center;color:#91a1aa;font:9px var(--f-mono);letter-spacing:.08em}
+@keyframes phoneHover {0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:600px){
+ .mission-scene,.nav-scene{min-height:270px}
+ .sonar-rings{width:220px;right:2%;top:0}
+ .rov-silhouette{left:10%;top:38%;transform:scale(.8) rotate(-7deg)}
+ .mission-readout,.nav-stats{left:10px;right:10px;gap:5px}
+ .mission-readout span,.nav-stats span{padding:8px 6px;font-size:7px}
+ .mission-readout b,.nav-stats b{font-size:8px}
+ .scene-coords{left:12px;font-size:8px}
+ .mobile-stage{min-height:300px;gap:10px}
+ .phone-mock{width:132px;height:250px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sonar-rings i,.sonar-sweep,.rov-silhouette,.route-progress,.nav-rov,.phone-front{animation:none!important}
+ .route-progress{stroke-dashoffset:0}
+}
