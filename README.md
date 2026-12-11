@@ -36,7 +36,7 @@ Project descriptions are written for both technical readers and prospective clie
 - Project category filters, including a Robotics filter
 - Mobile navigation and scroll-aware navigation states
 - Scroll reveal effects with reduced-motion support
-- Freelance enquiry form with validation and delivery fallback
+- Freelance enquiry form with INR budget ranges from under ₹10,000 to above ₹1,00,000, validation and delivery fallback
 - Project brief builder and WhatsApp handoff
 - Resume, certifications, LinkedIn, GitHub and contact links
 - SEO metadata, social preview metadata and sitemap
